@@ -1,6 +1,5 @@
 package com.ippo.first.scheduler;
 
-import com.ippo.first.service.TaskFetchService;
 import com.ippo.first.service.TaskProcessService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.scheduling.annotation.EnableScheduling;

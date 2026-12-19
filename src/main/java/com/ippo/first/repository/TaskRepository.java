@@ -14,12 +14,21 @@ public class TaskRepository {
 
     //TODO: should we batch send messages to a kafka topic and then process from there?
     public List<Task> fetch(int limit){
-        String sql = "select id, name from task fetch first %d rows only for update skip locked".formatted(limit);
+        String sql = "select id, name from task where processed = false fetch first %d rows only for update skip locked".formatted(limit);
 
         return jdbcTemplate.query(sql, (rs, rowNum) -> new Task(
                 rs.getLong("id"),
-                rs.getString("name")
+                rs.getString("name"),
+                false
         ));
+    }
+
+    public Task markProcessed(Task task){
+        String sql = "update task set processed = 'true' where id = ?";
+
+        jdbcTemplate.update(sql, task.id());
+
+        return new Task(task.id(), task.name(), true);
     }
 
 }
