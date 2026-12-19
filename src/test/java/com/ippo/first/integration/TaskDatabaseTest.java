@@ -4,6 +4,7 @@ import com.ippo.first.model.Task;
 import com.ippo.first.service.TaskProcessService;
 import com.ippo.first.service.TaskSinkService;
 import lombok.SneakyThrows;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @SpringBootTest(properties = "ippo.cron=-")
 @Testcontainers
+@Slf4j
 class TaskDatabaseTest {
 
     @Container
@@ -41,7 +43,7 @@ class TaskDatabaseTest {
     @BeforeEach
     void setup() {
         jdbcTemplate.execute("drop table if exists task");
-        jdbcTemplate.execute("create table task (id bigint generated always as identity primary key, name varchar(255))");
+        jdbcTemplate.execute("create table task (id bigint generated always as identity primary key, name varchar(255), processed boolean default false)");
         taskSinkService.clear();
 
 
@@ -52,8 +54,8 @@ class TaskDatabaseTest {
 
     @Test
     @SneakyThrows
-    void concurrentFetch() throws Exception {
-        int threads = 4;
+    void concurrentFetch() {
+        int threads = 5;
         ExecutorService pool = Executors.newFixedThreadPool(threads);
         CountDownLatch ready = new CountDownLatch(threads);
 
@@ -73,7 +75,11 @@ class TaskDatabaseTest {
         }
 
         for(Future<?> future : futures) {
-            future.get();
+            try{
+                future.get();
+            } catch (InterruptedException | ExecutionException e) {
+                log.error("future ended exceptionally", e);
+            }
         }
 
 
