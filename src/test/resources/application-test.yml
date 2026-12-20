@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:17-alpine:///testdb
+
+ippo:
+  cron: "* * * * * *"

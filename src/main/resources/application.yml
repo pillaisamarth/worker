@@ -1,6 +1,5 @@
-spring:
-  datasource:
-    url: jdbc:tc:postgresql:17-alpine:///testdb
-
-ippo:
-  cron: "* * * * * *"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
