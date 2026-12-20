@@ -27,7 +27,6 @@ public class TaskProcessService {
             taskRepository.markProcessed(task);
         });
         log.info("Processed the list: {}",  first10);
-        throw new RuntimeException("Something");
     }
 
 }

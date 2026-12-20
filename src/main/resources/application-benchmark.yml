@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/benchdb
+    username: bench
+    password: benchpassword
+
+ippo:
+  cron: "* * * * * *"
